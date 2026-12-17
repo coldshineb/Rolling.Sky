@@ -1,0 +1,52 @@
+{
+  "version": "6.0.1",
+  "package_name": "com.turbochilli.rollingsky",
+  "maps": "workspace/dump/maps.txt",
+  "syslib_dir": "workspace/dump/syslib",
+  "modules": [
+    {
+      "soname": "libunity.so",
+      "in_so": "workspace/dump/pre_libunity_clean.so",
+      "out_so": "workspace/rebuilt_elf/libunity.so",
+      "own_base": "0x70af504000",
+      "data_start_va": "0x109B000",
+      "exec_tail_va": "0x11E4000",
+      "ref_path": "workspace/dump/runtime_libunity.so",
+      "reloc_ref_path": "workspace/dump/pre_libunity.so",
+      "needed_libs": [
+        "libmain.so", "libandroid.so", "liblog.so", "libz.so",
+        "libEGL.so", "libm.so", "libdl.so", "libc.so", "libstdc++.so"
+      ],
+      "export_overrides": {
+        "JNI_OnLoad": "0x387AD8"
+      },
+      "got_overrides": {
+        "0x10DB548": ["libc.so", "mmap"],
+        "0x10DBB90": ["libc.so", "strstr"]
+      },
+      "init_array": ["0x109B408", "0xD68"]
+    },
+    {
+      "soname": "libil2cpp.so",
+      "in_so": "workspace/dump/pre_libil2cpp.so",
+      "out_so": "workspace/rebuilt_elf/libil2cpp.so",
+      "own_base": "0x70a42ed000",
+      "data_start_va": "0x276B000",
+      "exec_tail_va": "0x2C61000",
+      "clean_bss_range": ["0x2A48000", "0x2C61000"],
+      "ref_path": "workspace/dump/runtime_libil2cpp.so",
+      "needed_libs": [
+        "liblog.so", "libm.so", "libdl.so", "libc.so", "libstdc++.so"
+      ],
+      "export_overrides": {
+        "il2cpp_domain_get_assemblies": "0x752144"
+      },
+      "drop_exports": ["JNI_OnLoad"],
+      "got_overrides": {
+        "0x284D5C0": ["libc.so", "mmap"],
+        "0x284DA98": ["libc.so", "strstr"]
+      },
+      "init_array": ["0x276B328", "0xC0"]
+    }
+  ]
+}

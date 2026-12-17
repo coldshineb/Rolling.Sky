@@ -1,0 +1,17 @@
+# Runtime inputs, outputs, dumps, and local tool binaries
+input/
+workspace/
+dist/
+legacy/
+tools/
+
+# Compiled binaries and caches
+__pycache__/
+*.pyc
+*.apk
+*.so
+*.dex
+*.jar
+*.class
+*.tmp
+*.log
